@@ -155,7 +155,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 15m
     topic: building-images
-    task_kind: troubleshoot
+    task_kind: troubleshooting
     learning_goals:
     - Keep secrets and local files out of the build context with .dockerignore
     - Order Dockerfile instructions so a slow step stays cached
