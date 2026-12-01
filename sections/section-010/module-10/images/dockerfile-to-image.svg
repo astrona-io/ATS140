@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 310" width="840" height="310" role="img" aria-labelledby="title desc">
+  <title id="title">docker build turns a Dockerfile and a build context into an image</title>
+  <desc id="desc">The Docker CLI sends the Dockerfile and the build context (the current folder with app.py) to Docker Engine. BuildKit in Docker Engine runs one step per instruction. The result is the image greeter:0.1: the base layers of python:3.14.10-slim, one new layer from COPY app.py, and a config with WorkingDir, Env, ExposedPorts and Cmd.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b8494"/></marker></defs>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; marker-end: url(#arrow); }
+    .bad { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 4; marker-end: url(#arrow); }
+  </style>
+  <rect x="20" y="40" width="230" height="170" rx="8" class="box"/>
+  <text x="135" y="86" text-anchor="middle" class="strong">Dockerfile</text>
+  <text x="135" y="108" text-anchor="middle" class="code">FROM python:3.14.10-slim</text>
+  <text x="135" y="130" text-anchor="middle" class="code">WORKDIR /app</text>
+  <text x="135" y="152" text-anchor="middle" class="code">COPY app.py .</text>
+  <text x="135" y="174" text-anchor="middle" class="code">CMD [...]</text>
+  <rect x="20" y="230" width="230" height="60" rx="8" class="ask"/>
+  <text x="135" y="254" text-anchor="middle" class="strong">build context .</text>
+  <text x="135" y="276" text-anchor="middle" class="code">app.py</text>
+  <rect x="300" y="110" width="200" height="110" rx="8" class="blue"/>
+  <text x="400" y="148" text-anchor="middle" class="strong">Docker Engine</text>
+  <text x="400" y="170" text-anchor="middle" class="plain">BuildKit runs</text>
+  <text x="400" y="192" text-anchor="middle" class="plain">one step per instruction</text>
+  <path d="M250 125 H296" class="line"/>
+  <path d="M250 260 C275 260 275 190 296 190" class="line"/>
+  <text x="273" y="112" text-anchor="middle" class="label">docker build</text>
+  <rect x="560" y="40" width="260" height="250" rx="8" class="frame"/>
+  <text x="690" y="64" text-anchor="middle" class="label">image greeter:0.1</text>
+  <rect x="575" y="80" width="230" height="40" rx="8" class="ok"/>
+  <text x="690" y="105" text-anchor="middle" class="code">layer: COPY app.py</text>
+  <rect x="575" y="130" width="230" height="70" rx="8" class="box"/>
+  <text x="690" y="159" text-anchor="middle" class="strong">base layers</text>
+  <text x="690" y="181" text-anchor="middle" class="code">python:3.14.10-slim</text>
+  <rect x="575" y="215" width="230" height="60" rx="8" class="blue"/>
+  <text x="690" y="239" text-anchor="middle" class="code">config: WorkingDir,</text>
+  <text x="690" y="261" text-anchor="middle" class="code">Env, ExposedPorts, Cmd</text>
+  <path d="M500 165 H556" class="line"/>
+</svg>

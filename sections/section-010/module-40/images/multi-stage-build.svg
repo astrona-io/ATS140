@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="820" height="310" role="img" aria-labelledby="title desc">
+  <title id="title">A multi-stage build copies only the build result into the final image</title>
+  <desc id="desc">The stage named build starts from node:26.14.0-alpine, copies the sources and runs node build.js, which writes /src/dist/index.html. The final stage starts from nginx:1.30.8-alpine and copies only /src/dist/ from the build stage into /usr/share/nginx/html/. Node.js and the sources stay behind, so the final image site:2.0 is 99.5MB instead of 255MB for the single-stage site:1.0.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b8494"/></marker></defs>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; marker-end: url(#arrow); }
+    .bad { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 4; marker-end: url(#arrow); }
+  </style>
+  <rect x="10" y="40" width="330" height="250" rx="8" class="frame"/>
+  <text x="170" y="64" text-anchor="middle" class="label">stage build</text>
+  <rect x="25" y="80" width="300" height="50" rx="8" class="box"/>
+  <text x="175" y="110" text-anchor="middle" class="code">FROM node:26.14.0-alpine AS build</text>
+  <rect x="25" y="140" width="300" height="50" rx="8" class="box"/>
+  <text x="175" y="159" text-anchor="middle" class="code">COPY . .</text>
+  <text x="175" y="181" text-anchor="middle" class="code">RUN node build.js</text>
+  <rect x="25" y="200" width="300" height="70" rx="8" class="ok"/>
+  <text x="175" y="229" text-anchor="middle" class="code">/src/dist/index.html</text>
+  <text x="175" y="251" text-anchor="middle" class="plain">node, npm, sources: left behind</text>
+  <rect x="460" y="40" width="340" height="250" rx="8" class="frame"/>
+  <text x="630" y="64" text-anchor="middle" class="label">final stage: site:2.0 (99.5MB)</text>
+  <rect x="480" y="80" width="300" height="50" rx="8" class="blue"/>
+  <text x="630" y="110" text-anchor="middle" class="code">FROM nginx:1.30.8-alpine</text>
+  <rect x="480" y="140" width="300" height="70" rx="8" class="ok"/>
+  <text x="630" y="169" text-anchor="middle" class="code">COPY --from=build</text>
+  <text x="630" y="191" text-anchor="middle" class="code">/src/dist/ /usr/share/nginx/html/</text>
+  <rect x="480" y="222" width="300" height="50" rx="8" class="drop"/>
+  <text x="630" y="252" text-anchor="middle" class="plain">single stage site:1.0: 255MB</text>
+  <path d="M325 235 C400 235 400 175 476 175" class="line"/>
+  <text x="390" y="160" text-anchor="middle" class="label">only dist/</text>
+</svg>
