@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 390" width="820" height="390" role="img" aria-labelledby="title desc">
+  <title id="title">How one changed file affects the build cache, for two orders of instructions</title>
+  <desc id="desc">Only server.js changed. On the left, COPY . . comes before RUN node prepare.js, so the COPY step changes and every step after it runs again, including the 5 second RUN. On the right, the Dockerfile copies package.json and prepare.js first and runs prepare.js, so those steps stay CACHED, and only the last COPY . . runs again.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b8494"/></marker></defs>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; marker-end: url(#arrow); }
+    .bad { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 4; marker-end: url(#arrow); }
+  </style>
+  <text x="200" y="30" text-anchor="middle" class="label">COPY . . before RUN</text>
+  <text x="620" y="30" text-anchor="middle" class="label">dependency file first, RUN, then COPY . .</text>
+  <rect x="40" y="50" width="320" height="54" rx="8" class="ok"/>
+  <text x="200" y="71" text-anchor="middle" class="code">FROM node:26.14.0-alpine</text>
+  <text x="200" y="93" text-anchor="middle" class="plain">CACHED</text>
+  <rect x="40" y="116" width="320" height="54" rx="8" class="ok"/>
+  <text x="200" y="137" text-anchor="middle" class="code">WORKDIR /app</text>
+  <text x="200" y="159" text-anchor="middle" class="plain">CACHED</text>
+  <rect x="40" y="182" width="320" height="54" rx="8" class="drop"/>
+  <text x="200" y="203" text-anchor="middle" class="code">COPY . .</text>
+  <text x="200" y="225" text-anchor="middle" class="plain">server.js changed: runs</text>
+  <rect x="40" y="248" width="320" height="54" rx="8" class="drop"/>
+  <text x="200" y="269" text-anchor="middle" class="code">RUN node prepare.js</text>
+  <text x="200" y="291" text-anchor="middle" class="plain">runs again: 5 s</text>
+  <rect x="460" y="50" width="320" height="54" rx="8" class="ok"/>
+  <text x="620" y="71" text-anchor="middle" class="code">FROM node:26.14.0-alpine</text>
+  <text x="620" y="93" text-anchor="middle" class="plain">CACHED</text>
+  <rect x="460" y="116" width="320" height="54" rx="8" class="ok"/>
+  <text x="620" y="137" text-anchor="middle" class="code">WORKDIR /app</text>
+  <text x="620" y="159" text-anchor="middle" class="plain">CACHED</text>
+  <rect x="460" y="182" width="320" height="54" rx="8" class="ok"/>
+  <text x="620" y="203" text-anchor="middle" class="code">COPY package.json prepare.js ./</text>
+  <text x="620" y="225" text-anchor="middle" class="plain">CACHED</text>
+  <rect x="460" y="248" width="320" height="54" rx="8" class="ok"/>
+  <text x="620" y="269" text-anchor="middle" class="code">RUN node prepare.js</text>
+  <text x="620" y="291" text-anchor="middle" class="plain">CACHED</text>
+  <rect x="460" y="314" width="320" height="54" rx="8" class="ask"/>
+  <text x="620" y="335" text-anchor="middle" class="code">COPY . .</text>
+  <text x="620" y="357" text-anchor="middle" class="plain">server.js changed: runs</text>
+</svg>

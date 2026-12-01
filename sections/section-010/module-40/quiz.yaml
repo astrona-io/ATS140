@@ -1,0 +1,131 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats140-010-04
+course_id: ATS140
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: Make Images Smaller With Multi-Stage Builds
+placement:
+  position: after
+  reading: sections/section-010/module-40/course-100-summary.md
+questions:
+- id: ats140-010-04-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why single-stage images get big.
+  source_readings:
+  - sections/section-010/module-40/course-010-why-images-get-big.md
+  prompt: A static site is built with Node.js and served by Node.js in one stage. Why is the image much bigger than the site?
+  options:
+  - id: a
+    text: Docker compresses static files badly.
+    explanation: Compression is not the cause; the runtime is.
+  - id: b
+    text: Every `RUN` step copies the base image again.
+    explanation: Layers are shared; the base image is stored once.
+  - id: c
+    text: It holds the whole Node.js runtime and the build tools, which the served pages do not need.
+    explanation: Correct. Everything from the base image and the build stays in the final image.
+  correct_option: c
+  explanation: In a single-stage build the final image contains every tool used to build the result.
+- id: ats140-010-04-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain why deleting files in a later step does not shrink an image.
+  source_readings:
+  - sections/section-010/module-40/course-010-why-images-get-big.md
+  prompt: A Dockerfile ends with `RUN rm -rf /src/node_modules`. Why does the image size barely change?
+  options:
+  - id: a
+    text: '`rm` does not work inside a build.'
+    explanation: '`rm` works; it just cannot change earlier layers.'
+  - id: b
+    text: Docker restores the files when the container starts.
+    explanation: Nothing is restored; the files are hidden but still stored.
+  - id: c
+    text: The files stay in the earlier layer; the new layer only marks them as deleted.
+    explanation: Correct. Layers are stacked, and earlier layers are never changed.
+  correct_option: c
+  explanation: Each layer is read-only once built. Removing files later adds a layer that hides them but saves no space.
+- id: ats140-010-04-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Write a multi-stage build.
+  source_readings:
+  - sections/section-010/module-40/course-020-write-a-multi-stage-build.md
+  prompt: Which instruction copies the built site from a stage named `build` into the final stage?
+  options:
+  - id: a
+    text: '`COPY build:/src/dist/ /usr/share/nginx/html/`'
+    explanation: That is not valid `COPY` syntax.
+  - id: b
+    text: '`COPY --from=build /src/dist/ /usr/share/nginx/html/`'
+    explanation: Correct. `--from` names the stage to copy from.
+  - id: c
+    text: '`FROM build COPY /src/dist/`'
+    explanation: '`FROM` starts a stage; it does not copy files.'
+  correct_option: b
+  explanation: FROM ... AS build names a stage, and COPY --from=build reads files from it.
+- id: ats140-010-04-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Say which stage becomes the image.
+  source_readings:
+  - sections/section-010/module-40/course-020-write-a-multi-stage-build.md
+  prompt: A Dockerfile has a `node` stage named `build` and then a stage from `nginx:1.30.8-alpine`. What ends up in the tagged image?
+  options:
+  - id: a
+    text: Both stages merged into one image.
+    explanation: Stages are not merged; only copied files cross over.
+  - id: b
+    text: Only the first stage.
+    explanation: By default the last stage is the result.
+  - id: c
+    text: 'Only the last stage: nginx plus the files copied into it.'
+    explanation: Correct. Earlier stages are only used during the build.
+  correct_option: c
+  explanation: The final image is the last stage unless --target picks another.
+- id: ats140-010-04-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Build one stage with --target.
+  source_readings:
+  - sections/section-010/module-40/course-020-write-a-multi-stage-build.md
+  prompt: How do you build only the `build` stage of a multi-stage Dockerfile, for example to debug it?
+  options:
+  - id: a
+    text: '`docker build --stage build .`'
+    explanation: There is no `--stage` option.
+  - id: b
+    text: '`docker build -f build .`'
+    explanation: '`-f` names the Dockerfile, not a stage.'
+  - id: c
+    text: '`docker build --target build -t site:build .`'
+    explanation: Correct. `--target` stops at the named stage.
+  correct_option: c
+  explanation: --target picks the stage that becomes the image.
+- id: ats140-010-04-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Check that the final image holds no build tools.
+  source_readings:
+  - sections/section-010/module-40/course-020-write-a-multi-stage-build.md
+  prompt: How can you check that the final multi-stage image has no Node.js in it?
+  options:
+  - id: a
+    text: Run `docker run --rm --entrypoint sh site:2.0 -c 'command -v node || echo no node here'`.
+    explanation: Correct. The shell finds no `node` binary in the final image.
+  - id: b
+    text: Check that the Dockerfile still contains `FROM node`.
+    explanation: The Dockerfile names Node.js in the build stage; that does not say what the final image holds.
+  - id: c
+    text: Run `docker image ls node`.
+    explanation: That lists the Node.js base image, not what is inside your image.
+  correct_option: a
+  explanation: Look inside the image itself. The final stage starts from nginx, so node is not there.

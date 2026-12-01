@@ -1,0 +1,169 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats140-010-02
+course_id: ATS140
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: Tag, Push And Pull Images
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats140-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the parts of an image name.
+  source_readings:
+  - sections/section-010/module-20/course-010-image-names-tags-and-digests.md
+  prompt: In `localhost:5000/notes:1.0`, what is `localhost:5000`?
+  options:
+  - id: a
+    text: 'The registry: the host and port of the server that stores the image.'
+    explanation: Correct. The first part, when it has a dot, colon or is `localhost`, is the registry.
+  - id: b
+    text: The repository.
+    explanation: The repository is `notes`.
+  - id: c
+    text: The tag.
+    explanation: The tag is `1.0`.
+  correct_option: a
+  explanation: An image name is registry/repository:tag, optionally followed by @digest.
+- id: ats140-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the Docker defaults for an image name.
+  source_readings:
+  - sections/section-010/module-20/course-010-image-names-tags-and-digests.md
+  prompt: Where does `docker push notes:1.0` try to send the image?
+  options:
+  - id: a
+    text: To the registry you logged in to last.
+    explanation: The login does not change the name. Only the name decides the registry.
+  - id: b
+    text: To `localhost:5000`, the local registry.
+    explanation: A local registry is used only when its host is part of the name.
+  - id: c
+    text: To Docker Hub, as `docker.io/library/notes:1.0`.
+    explanation: Correct. A name without a registry part means Docker Hub.
+  correct_option: c
+  explanation: Docker fills in docker.io/library for a name without a registry part, so you must tag the image with the registry host first.
+- id: ats140-010-02-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell a tag and a digest apart.
+  source_readings:
+  - sections/section-010/module-20/course-010-image-names-tags-and-digests.md
+  prompt: Why does pulling by digest give the same bytes every time, while pulling by tag may not?
+  options:
+  - id: a
+    text: Digests are cached locally, tags are not.
+    explanation: Caching has nothing to do with it; the digest names the content itself.
+  - id: b
+    text: A digest is a hash of the image's manifest, so it always means the same content; a tag can be moved to a new image.
+    explanation: Correct. Tags are labels; digests are computed from content.
+  - id: c
+    text: A tag can only be used once per registry.
+    explanation: A tag can be pushed again and then points at a new image.
+  correct_option: b
+  explanation: The digest is the SHA-256 of the manifest. Pulling name@sha256:... always returns exactly that image.
+- id: ats140-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what docker tag does.
+  source_readings:
+  - sections/section-010/module-20/course-010-image-names-tags-and-digests.md
+  prompt: After `docker tag notes:1.0 localhost:5000/notes:1.0`, what does `docker image ls` show?
+  options:
+  - id: a
+    text: Only the new name, because `docker tag` renames the image.
+    explanation: The old name stays until you remove it.
+  - id: b
+    text: Two images with different IDs.
+    explanation: No copy is made, so the ID is the same.
+  - id: c
+    text: Both names with the same image ID, because they are two names for one image.
+    explanation: Correct. `docker tag` adds a name; it does not copy the image.
+  correct_option: c
+  explanation: docker tag adds a second name to an existing image. The disk holds it once.
+- id: ats140-010-02-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Log in to a registry with docker login.
+  source_readings:
+  - sections/section-010/module-20/course-020-log-in-and-push.md
+  prompt: A push to `localhost:5000` fails with `no basic auth credentials`. What fixes it?
+  options:
+  - id: a
+    text: Run `docker login` without a host.
+    explanation: Without a host, `docker login` logs in to Docker Hub, not to `localhost:5000`.
+  - id: b
+    text: Run the push again with `sudo`.
+    explanation: '`sudo` uses root''s config file, which has no login for this registry.'
+  - id: c
+    text: Run `docker login localhost:5000` as the same user who pushes, then push again.
+    explanation: Correct. The registry wants a user name and password, and the login must name the registry.
+  correct_option: c
+  explanation: docker login <host> stores the credentials for that registry in the user's own ~/.docker/config.json.
+- id: ats140-010-02-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Say where Docker keeps a registry login.
+  source_readings:
+  - sections/section-010/module-20/course-020-log-in-and-push.md
+  prompt: Where does the Docker CLI store the login after `docker login localhost:5000` without a credential helper?
+  options:
+  - id: a
+    text: Inside Docker Engine, encrypted with the host key.
+    explanation: The engine does not store it; the CLI keeps it in the user's config file.
+  - id: b
+    text: In `~/.docker/config.json`, Base64-encoded but not encrypted.
+    explanation: Correct. That is why `docker login` warns that the credentials are stored unencrypted.
+  - id: c
+    text: In the registry, which remembers the client.
+    explanation: The registry checks each request; the client sends the credentials every time.
+  correct_option: b
+  explanation: Without a credential helper, the auths entry in ~/.docker/config.json holds base64(user:password).
+- id: ats140-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Pull an image on a clean host and verify it.
+  source_readings:
+  - sections/section-010/module-20/course-030-pull-on-a-clean-host.md
+  prompt: You pushed `localhost:5000/notes:1.0`, removed every local name, and pulled it back. How do you check that the pulled image is the one you pushed?
+  options:
+  - id: a
+    text: Compare the digest that `docker pull` prints, or `RepoDigests`, with the digest that `docker push` printed.
+    explanation: Correct. The same digest means the same content.
+  - id: b
+    text: Compare the CREATED column in `docker image ls`.
+    explanation: The time tells you little; the digest proves the content.
+  - id: c
+    text: Check that the image size is about the same.
+    explanation: Two different images can have the same size.
+  correct_option: a
+  explanation: docker push prints the digest of the stored manifest; docker pull prints it again and records it in RepoDigests.
+- id: ats140-010-02-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Remove the local copy of an image.
+  source_readings:
+  - sections/section-010/module-20/course-030-pull-on-a-clean-host.md
+  prompt: You run `docker image rm notes:1.0`, but the image still exists as `localhost:5000/notes:1.0`. Why?
+  options:
+  - id: a
+    text: The registry keeps a lock on the image.
+    explanation: The registry has its own copy; it does not lock the local one.
+  - id: b
+    text: Images can only be removed with `docker system prune`.
+    explanation: '`docker image rm` works; it removed one name.'
+  - id: c
+    text: '`docker image rm` removes one name; the image is deleted only when its last name is gone.'
+    explanation: Correct. Remove both names to delete the local copy.
+  correct_option: c
+  explanation: Untagging removes a name. The image itself is deleted when no name and no container refer to it.

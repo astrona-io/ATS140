@@ -1,0 +1,358 @@
+# Final domain knowledge check across all modules.
+schema_version: 1
+kind: question_bank
+id: ats140-final
+course_id: ATS140
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats140-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a build context is.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-a-dockerfile-is.md
+  prompt: You run `docker build -t greeter:0.1 .` in `~/greeter`. What does the `.` at the end mean?
+  options:
+  - id: a
+    text: The folder in the image where the files are copied to.
+    explanation: The destination comes from `COPY` and `WORKDIR`, not from the build command.
+  - id: b
+    text: 'The build context: the folder whose files Docker Engine receives and `COPY` can read.'
+    explanation: Correct. The context is the current folder, and `COPY` reads only from it.
+  - id: c
+    text: The name of the image to build.
+    explanation: The name comes from `-t greeter:0.1`.
+  correct_option: b
+  explanation: The last argument of docker build is the build context. Docker sends it to the engine, and COPY can only read files inside it.
+- id: ats140-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the instruction every Dockerfile starts with.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-a-dockerfile-is.md
+  prompt: Which instruction picks the image that your image starts from?
+  options:
+  - id: a
+    text: '`FROM`'
+    explanation: Correct. `FROM` names the base image and comes first.
+  - id: b
+    text: '`WORKDIR`'
+    explanation: '`WORKDIR` sets the working directory inside the image.'
+  - id: c
+    text: '`RUN`'
+    explanation: '`RUN` runs a command during the build.'
+  - id: d
+    text: '`CMD`'
+    explanation: '`CMD` sets the default command of a container.'
+  correct_option: a
+  explanation: Every image needs a starting file system, so FROM is the first instruction.
+- id: ats140-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell build-time and start-time instructions apart.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-main-dockerfile-instructions.md
+  prompt: Which instruction runs a command while the image is built, and saves the changed files as a layer?
+  options:
+  - id: a
+    text: '`CMD`'
+    explanation: '`CMD` runs when a container starts, not during the build.'
+  - id: b
+    text: '`EXPOSE`'
+    explanation: '`EXPOSE` only records a port in the image config.'
+  - id: c
+    text: '`RUN`'
+    explanation: Correct. `RUN` runs during the build and adds a layer.
+  correct_option: c
+  explanation: RUN works at build time. CMD is the default command when a container starts.
+- id: ats140-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what EXPOSE does.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-main-dockerfile-instructions.md
+  prompt: A Dockerfile has `EXPOSE 8000`. You start a container with `docker run -d app:1.0`, without `-p`. What happens on the host?
+  options:
+  - id: a
+    text: Host port 8000 forwards to the container.
+    explanation: '`EXPOSE` does not publish anything.'
+  - id: b
+    text: Nothing on the host reaches port 8000 of the container, because no port is published.
+    explanation: Correct. `EXPOSE` is documentation; only `-p` publishes a port.
+  - id: c
+    text: The container fails to start.
+    explanation: The container starts normally; the port is just not published.
+  correct_option: b
+  explanation: EXPOSE stores the port in the image config. A port is published only with -p on docker run.
+- id: ats140-final-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose the exec form of CMD and say why.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-main-dockerfile-instructions.md
+  prompt: Why should `CMD` be written as `CMD ["python", "app.py"]` instead of `CMD python app.py`?
+  options:
+  - id: a
+    text: Shell form is not allowed in a Dockerfile.
+    explanation: Shell form is allowed; Docker stores it as `/bin/sh -c ...`.
+  - id: b
+    text: In exec form Python is process 1 and receives the stop signal; in shell form a shell is process 1 and does not pass it on.
+    explanation: Correct. With shell form, `docker stop` waits and then kills the container.
+  - id: c
+    text: Exec form makes the image smaller.
+    explanation: Both forms only change the image config, not its size.
+  correct_option: b
+  explanation: Shell form stores ["/bin/sh","-c","python app.py"], so the shell is PID 1 and SIGTERM does not reach Python.
+- id: ats140-final-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the parts of an image name.
+  source_readings:
+  - sections/section-010/module-20/course-010-image-names-tags-and-digests.md
+  prompt: In `localhost:5000/notes:1.0`, what is `localhost:5000`?
+  options:
+  - id: a
+    text: 'The registry: the host and port of the server that stores the image.'
+    explanation: Correct. The first part, when it has a dot, colon or is `localhost`, is the registry.
+  - id: b
+    text: The repository.
+    explanation: The repository is `notes`.
+  - id: c
+    text: The tag.
+    explanation: The tag is `1.0`.
+  correct_option: a
+  explanation: An image name is registry/repository:tag, optionally followed by @digest.
+- id: ats140-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the Docker defaults for an image name.
+  source_readings:
+  - sections/section-010/module-20/course-010-image-names-tags-and-digests.md
+  prompt: Where does `docker push notes:1.0` try to send the image?
+  options:
+  - id: a
+    text: To the registry you logged in to last.
+    explanation: The login does not change the name. Only the name decides the registry.
+  - id: b
+    text: To `localhost:5000`, the local registry.
+    explanation: A local registry is used only when its host is part of the name.
+  - id: c
+    text: To Docker Hub, as `docker.io/library/notes:1.0`.
+    explanation: Correct. A name without a registry part means Docker Hub.
+  correct_option: c
+  explanation: Docker fills in docker.io/library for a name without a registry part, so you must tag the image with the registry host first.
+- id: ats140-final-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell a tag and a digest apart.
+  source_readings:
+  - sections/section-010/module-20/course-010-image-names-tags-and-digests.md
+  prompt: Why does pulling by digest give the same bytes every time, while pulling by tag may not?
+  options:
+  - id: a
+    text: Digests are cached locally, tags are not.
+    explanation: Caching has nothing to do with it; the digest names the content itself.
+  - id: b
+    text: A digest is a hash of the image's manifest, so it always means the same content; a tag can be moved to a new image.
+    explanation: Correct. Tags are labels; digests are computed from content.
+  - id: c
+    text: A tag can only be used once per registry.
+    explanation: A tag can be pushed again and then points at a new image.
+  correct_option: b
+  explanation: The digest is the SHA-256 of the manifest. Pulling name@sha256:... always returns exactly that image.
+- id: ats140-final-q09
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what docker tag does.
+  source_readings:
+  - sections/section-010/module-20/course-010-image-names-tags-and-digests.md
+  prompt: After `docker tag notes:1.0 localhost:5000/notes:1.0`, what does `docker image ls` show?
+  options:
+  - id: a
+    text: Only the new name, because `docker tag` renames the image.
+    explanation: The old name stays until you remove it.
+  - id: b
+    text: Two images with different IDs.
+    explanation: No copy is made, so the ID is the same.
+  - id: c
+    text: Both names with the same image ID, because they are two names for one image.
+    explanation: Correct. `docker tag` adds a name; it does not copy the image.
+  correct_option: c
+  explanation: docker tag adds a second name to an existing image. The disk holds it once.
+- id: ats140-final-q10
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Log in to a registry with docker login.
+  source_readings:
+  - sections/section-010/module-20/course-020-log-in-and-push.md
+  prompt: A push to `localhost:5000` fails with `no basic auth credentials`. What fixes it?
+  options:
+  - id: a
+    text: Run `docker login` without a host.
+    explanation: Without a host, `docker login` logs in to Docker Hub, not to `localhost:5000`.
+  - id: b
+    text: Run the push again with `sudo`.
+    explanation: '`sudo` uses root''s config file, which has no login for this registry.'
+  - id: c
+    text: Run `docker login localhost:5000` as the same user who pushes, then push again.
+    explanation: Correct. The registry wants a user name and password, and the login must name the registry.
+  correct_option: c
+  explanation: docker login <host> stores the credentials for that registry in the user's own ~/.docker/config.json.
+- id: ats140-final-q11
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain when BuildKit reuses a cached step.
+  source_readings:
+  - sections/section-010/module-30/course-010-how-the-build-cache-works.md
+  prompt: You rebuild an image without changing any file. What does the BuildKit output show for the `COPY` and `RUN` steps?
+  options:
+  - id: a
+    text: '`DONE` with the same time as before.'
+    explanation: Unchanged steps are not run again.
+  - id: b
+    text: '`CACHED`, because the instructions and the copied files are the same as last time.'
+    explanation: Correct. BuildKit reuses the stored layers.
+  - id: c
+    text: An error, because the image already exists.
+    explanation: Rebuilding with the same name is allowed; the tag moves to the result.
+  correct_option: b
+  explanation: A step is cached when its instruction, its parent layer and, for COPY, the copied files are unchanged.
+- id: ats140-final-q12
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how a change invalidates later steps.
+  source_readings:
+  - sections/section-010/module-30/course-010-how-the-build-cache-works.md
+  prompt: The Dockerfile is `COPY . .` and then `RUN node prepare.js`. You change only `server.js`. Which steps run again?
+  options:
+  - id: a
+    text: '`COPY . .` and every step after it, including `RUN node prepare.js`.'
+    explanation: Correct. A changed file breaks the cache of the `COPY`, and every later step depends on it.
+  - id: b
+    text: Only `COPY . .`.
+    explanation: Once one step runs again, every later step runs again too.
+  - id: c
+    text: Nothing; `server.js` is not used by `prepare.js`.
+    explanation: BuildKit does not know what a command reads; it only compares the copied files.
+  correct_option: a
+  explanation: When one step misses the cache, all steps after it run again.
+- id: ats140-final-q13
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Order instructions for the cache.
+  source_readings:
+  - sections/section-010/module-30/course-020-order-instructions-for-the-cache.md
+  prompt: Which Dockerfile order keeps a slow dependency step cached when only the application code changes?
+  options:
+  - id: a
+    text: Copy the whole source first, then run the slow step.
+    explanation: Every code change then reruns the slow step.
+  - id: b
+    text: Put the slow step after `CMD`.
+    explanation: The position of `CMD` does not change caching, and the step must run before the code needs it.
+  - id: c
+    text: Copy the dependency files, run the slow step, then copy the rest of the source.
+    explanation: Correct. Code changes then break the cache only at the last `COPY`.
+  correct_option: c
+  explanation: Put things that change rarely early and things that change often late.
+- id: ats140-final-q14
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Force a build without the cache.
+  source_readings:
+  - sections/section-010/module-30/course-020-order-instructions-for-the-cache.md
+  prompt: Which option runs every step of a build again, ignoring the cache?
+  options:
+  - id: a
+    text: '`docker build --pull`'
+    explanation: '`--pull` checks for a newer base image; it does not disable the cache.'
+  - id: b
+    text: '`docker build --no-cache`'
+    explanation: Correct. `--no-cache` rebuilds every step.
+  - id: c
+    text: '`docker build --rm`'
+    explanation: '`--rm` is about intermediate containers, not the cache.'
+  correct_option: b
+  explanation: --no-cache makes BuildKit ignore stored results for every step.
+- id: ats140-final-q15
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why single-stage images get big.
+  source_readings:
+  - sections/section-010/module-40/course-010-why-images-get-big.md
+  prompt: A static site is built with Node.js and served by Node.js in one stage. Why is the image much bigger than the site?
+  options:
+  - id: a
+    text: Docker compresses static files badly.
+    explanation: Compression is not the cause; the runtime is.
+  - id: b
+    text: Every `RUN` step copies the base image again.
+    explanation: Layers are shared; the base image is stored once.
+  - id: c
+    text: It holds the whole Node.js runtime and the build tools, which the served pages do not need.
+    explanation: Correct. Everything from the base image and the build stays in the final image.
+  correct_option: c
+  explanation: In a single-stage build the final image contains every tool used to build the result.
+- id: ats140-final-q16
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain why deleting files in a later step does not shrink an image.
+  source_readings:
+  - sections/section-010/module-40/course-010-why-images-get-big.md
+  prompt: A Dockerfile ends with `RUN rm -rf /src/node_modules`. Why does the image size barely change?
+  options:
+  - id: a
+    text: '`rm` does not work inside a build.'
+    explanation: '`rm` works; it just cannot change earlier layers.'
+  - id: b
+    text: Docker restores the files when the container starts.
+    explanation: Nothing is restored; the files are hidden but still stored.
+  - id: c
+    text: The files stay in the earlier layer; the new layer only marks them as deleted.
+    explanation: Correct. Layers are stacked, and earlier layers are never changed.
+  correct_option: c
+  explanation: Each layer is read-only once built. Removing files later adds a layer that hides them but saves no space.
+- id: ats140-final-q17
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Write a multi-stage build.
+  source_readings:
+  - sections/section-010/module-40/course-020-write-a-multi-stage-build.md
+  prompt: Which instruction copies the built site from a stage named `build` into the final stage?
+  options:
+  - id: a
+    text: '`COPY build:/src/dist/ /usr/share/nginx/html/`'
+    explanation: That is not valid `COPY` syntax.
+  - id: b
+    text: '`COPY --from=build /src/dist/ /usr/share/nginx/html/`'
+    explanation: Correct. `--from` names the stage to copy from.
+  - id: c
+    text: '`FROM build COPY /src/dist/`'
+    explanation: '`FROM` starts a stage; it does not copy files.'
+  correct_option: b
+  explanation: FROM ... AS build names a stage, and COPY --from=build reads files from it.
+- id: ats140-final-q18
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Say which stage becomes the image.
+  source_readings:
+  - sections/section-010/module-40/course-020-write-a-multi-stage-build.md
+  prompt: A Dockerfile has a `node` stage named `build` and then a stage from `nginx:1.30.8-alpine`. What ends up in the tagged image?
+  options:
+  - id: a
+    text: Both stages merged into one image.
+    explanation: Stages are not merged; only copied files cross over.
+  - id: b
+    text: Only the first stage.
+    explanation: By default the last stage is the result.
+  - id: c
+    text: 'Only the last stage: nginx plus the files copied into it.'
+    explanation: Correct. Earlier stages are only used during the build.
+  correct_option: c
+  explanation: The final image is the last stage unless --target picks another.

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310" role="img" aria-labelledby="title desc">
+  <title id="title">Tag, log in, push to the lab registry, and pull on a clean host</title>
+  <desc id="desc">On the build machine, docker tag gives the image notes:1.0 a second name, localhost:5000/notes:1.0, that names the registry. After docker login localhost:5000, docker push uploads the image to the registry. A clean host without a local copy gets the image back with docker pull localhost:5000/notes:1.0.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b8494"/></marker></defs>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; marker-end: url(#arrow); }
+    .bad { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 4; marker-end: url(#arrow); }
+  </style>
+  <rect x="10" y="60" width="250" height="150" rx="8" class="frame"/>
+  <text x="135" y="84" text-anchor="middle" class="label">build machine</text>
+  <rect x="25" y="100" width="220" height="44" rx="8" class="box"/>
+  <text x="135" y="127" text-anchor="middle" class="code">notes:1.0</text>
+  <rect x="25" y="154" width="220" height="44" rx="8" class="ok"/>
+  <text x="135" y="181" text-anchor="middle" class="code">localhost:5000/notes:1.0</text>
+  <text x="135" y="230" text-anchor="middle" class="label">docker tag: same image, new name</text>
+  <rect x="330" y="90" width="200" height="110" rx="8" class="ask"/>
+  <text x="430" y="128" text-anchor="middle" class="strong">registry</text>
+  <text x="430" y="150" text-anchor="middle" class="code">localhost:5000</text>
+  <text x="430" y="172" text-anchor="middle" class="plain">htpasswd login</text>
+  <path d="M245 176 C290 176 290 160 326 160" class="line"/>
+  <text x="280" y="145" text-anchor="middle" class="label">docker push</text>
+  <rect x="600" y="60" width="250" height="150" rx="8" class="frame"/>
+  <text x="725" y="84" text-anchor="middle" class="label">clean host</text>
+  <rect x="615" y="100" width="220" height="44" rx="8" class="drop"/>
+  <text x="725" y="127" text-anchor="middle" class="plain">no local copy</text>
+  <rect x="615" y="154" width="220" height="44" rx="8" class="ok"/>
+  <text x="725" y="181" text-anchor="middle" class="code">localhost:5000/notes:1.0</text>
+  <path d="M530 160 C570 160 575 176 611 176" class="line"/>
+  <text x="575" y="145" text-anchor="middle" class="label">docker pull</text>
+  <rect x="315" y="240" width="230" height="50" rx="8" class="blue"/>
+  <text x="430" y="270" text-anchor="middle" class="code">docker login localhost:5000</text>
+  <path d="M430 240 V204" class="line"/>
+</svg>

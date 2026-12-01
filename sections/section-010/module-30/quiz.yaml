@@ -1,0 +1,150 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats140-010-03
+course_id: ATS140
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: Use The Build Cache And .dockerignore
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats140-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain when BuildKit reuses a cached step.
+  source_readings:
+  - sections/section-010/module-30/course-010-how-the-build-cache-works.md
+  prompt: You rebuild an image without changing any file. What does the BuildKit output show for the `COPY` and `RUN` steps?
+  options:
+  - id: a
+    text: '`DONE` with the same time as before.'
+    explanation: Unchanged steps are not run again.
+  - id: b
+    text: '`CACHED`, because the instructions and the copied files are the same as last time.'
+    explanation: Correct. BuildKit reuses the stored layers.
+  - id: c
+    text: An error, because the image already exists.
+    explanation: Rebuilding with the same name is allowed; the tag moves to the result.
+  correct_option: b
+  explanation: A step is cached when its instruction, its parent layer and, for COPY, the copied files are unchanged.
+- id: ats140-010-03-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how a change invalidates later steps.
+  source_readings:
+  - sections/section-010/module-30/course-010-how-the-build-cache-works.md
+  prompt: The Dockerfile is `COPY . .` and then `RUN node prepare.js`. You change only `server.js`. Which steps run again?
+  options:
+  - id: a
+    text: '`COPY . .` and every step after it, including `RUN node prepare.js`.'
+    explanation: Correct. A changed file breaks the cache of the `COPY`, and every later step depends on it.
+  - id: b
+    text: Only `COPY . .`.
+    explanation: Once one step runs again, every later step runs again too.
+  - id: c
+    text: Nothing; `server.js` is not used by `prepare.js`.
+    explanation: BuildKit does not know what a command reads; it only compares the copied files.
+  correct_option: a
+  explanation: When one step misses the cache, all steps after it run again.
+- id: ats140-010-03-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Order instructions for the cache.
+  source_readings:
+  - sections/section-010/module-30/course-020-order-instructions-for-the-cache.md
+  prompt: Which Dockerfile order keeps a slow dependency step cached when only the application code changes?
+  options:
+  - id: a
+    text: Copy the whole source first, then run the slow step.
+    explanation: Every code change then reruns the slow step.
+  - id: b
+    text: Put the slow step after `CMD`.
+    explanation: The position of `CMD` does not change caching, and the step must run before the code needs it.
+  - id: c
+    text: Copy the dependency files, run the slow step, then copy the rest of the source.
+    explanation: Correct. Code changes then break the cache only at the last `COPY`.
+  correct_option: c
+  explanation: Put things that change rarely early and things that change often late.
+- id: ats140-010-03-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Force a build without the cache.
+  source_readings:
+  - sections/section-010/module-30/course-020-order-instructions-for-the-cache.md
+  prompt: Which option runs every step of a build again, ignoring the cache?
+  options:
+  - id: a
+    text: '`docker build --pull`'
+    explanation: '`--pull` checks for a newer base image; it does not disable the cache.'
+  - id: b
+    text: '`docker build --no-cache`'
+    explanation: Correct. `--no-cache` rebuilds every step.
+  - id: c
+    text: '`docker build --rm`'
+    explanation: '`--rm` is about intermediate containers, not the cache.'
+  correct_option: b
+  explanation: --no-cache makes BuildKit ignore stored results for every step.
+- id: ats140-010-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what .dockerignore does.
+  source_readings:
+  - sections/section-010/module-30/course-030-keep-files-out-with-dockerignore.md
+  prompt: What does a `.dockerignore` file in the build context do?
+  options:
+  - id: a
+    text: It deletes the listed files from the folder after the build.
+    explanation: Nothing is deleted on the host.
+  - id: b
+    text: It lists files that the build cache ignores when it compares layers.
+    explanation: The files are left out of the context entirely, not only out of the cache check.
+  - id: c
+    text: It keeps the listed files out of the build context, so Docker Engine never receives them and `COPY` cannot copy them.
+    explanation: Correct. Ignored files are not sent and not copied.
+  correct_option: c
+  explanation: .dockerignore filters the build context before it is sent to Docker Engine.
+- id: ats140-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Keep secrets and junk out of an image.
+  source_readings:
+  - sections/section-010/module-30/course-030-keep-files-out-with-dockerignore.md
+  prompt: A Dockerfile uses `COPY . .`, and the folder holds `.env` with an API token. What is the simplest way to keep the token out of the image?
+  options:
+  - id: a
+    text: Add `RUN rm .env` after `COPY . .`.
+    explanation: The file stays in the `COPY` layer; a later layer only hides it.
+  - id: b
+    text: Rename the file to `.env.bak`.
+    explanation: '`COPY . .` copies the renamed file too.'
+  - id: c
+    text: Add `.env` to `.dockerignore`.
+    explanation: Correct. The file then never reaches the build.
+  correct_option: c
+  explanation: A file removed in a later layer still exists in the earlier layer. Keep it out of the context instead.
+- id: ats140-010-03-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how .dockerignore helps the cache.
+  source_readings:
+  - sections/section-010/module-30/course-030-keep-files-out-with-dockerignore.md
+  prompt: Why can `.dockerignore` make `COPY . .` miss the cache less often?
+  options:
+  - id: a
+    text: It makes BuildKit skip `COPY . .` completely.
+    explanation: The `COPY` still runs when real source files change.
+  - id: b
+    text: Changes to ignored files, such as logs, no longer count as changes to the copied files.
+    explanation: Correct. Only files in the context are compared.
+  - id: c
+    text: It turns off the cache for ignored folders only.
+    explanation: Ignored files are not in the context at all.
+  correct_option: b
+  explanation: An ignored log file that changes on every run no longer breaks the cache of COPY . .

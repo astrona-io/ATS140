@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 290" width="820" height="290" role="img" aria-labelledby="title desc">
+  <title id="title">A .dockerignore file keeps files out of the build context</title>
+  <desc id="desc">The folder ~/api holds Dockerfile, package.json, prepare.js and server.js, which the build needs, and .env, logs and node_modules, which it must not get. The .dockerignore file lists node_modules, .env and logs, so the Docker CLI sends only the needed files to Docker Engine.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b8494"/></marker></defs>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; marker-end: url(#arrow); }
+    .bad { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 4; marker-end: url(#arrow); }
+  </style>
+  <rect x="20" y="40" width="260" height="230" rx="8" class="frame"/>
+  <text x="150" y="64" text-anchor="middle" class="label">~/api (build context)</text>
+  <rect x="40" y="80" width="110" height="36" rx="8" class="ok"/>
+  <text x="95" y="103" text-anchor="middle" class="code">Dockerfile</text>
+  <rect x="160" y="80" width="110" height="36" rx="8" class="ok"/>
+  <text x="215" y="103" text-anchor="middle" class="code">package.json</text>
+  <rect x="40" y="126" width="110" height="36" rx="8" class="ok"/>
+  <text x="95" y="149" text-anchor="middle" class="code">prepare.js</text>
+  <rect x="160" y="126" width="110" height="36" rx="8" class="ok"/>
+  <text x="215" y="149" text-anchor="middle" class="code">server.js</text>
+  <rect x="40" y="172" width="110" height="36" rx="8" class="drop"/>
+  <text x="95" y="195" text-anchor="middle" class="code">.env</text>
+  <rect x="160" y="172" width="110" height="36" rx="8" class="drop"/>
+  <text x="215" y="195" text-anchor="middle" class="code">logs/</text>
+  <rect x="40" y="218" width="110" height="36" rx="8" class="drop"/>
+  <text x="95" y="241" text-anchor="middle" class="code">node_modules/</text>
+  <rect x="320" y="100" width="200" height="110" rx="8" class="ask"/>
+  <text x="420" y="127" text-anchor="middle" class="strong">.dockerignore</text>
+  <text x="420" y="149" text-anchor="middle" class="code">node_modules</text>
+  <text x="420" y="171" text-anchor="middle" class="code">.env</text>
+  <text x="420" y="193" text-anchor="middle" class="code">logs</text>
+  <rect x="580" y="90" width="220" height="130" rx="8" class="blue"/>
+  <text x="690" y="138" text-anchor="middle" class="strong">Docker Engine</text>
+  <text x="690" y="160" text-anchor="middle" class="plain">receives only the</text>
+  <text x="690" y="182" text-anchor="middle" class="plain">green files</text>
+  <path d="M280 155 H316" class="line"/>
+  <path d="M520 155 H576" class="line"/>
+</svg>
