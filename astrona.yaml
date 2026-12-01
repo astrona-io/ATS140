@@ -6,6 +6,7 @@
 training:
   id: ATS140
   title: 'Docker Fundamentals: Building Images'
+  maturity: alpha
   description: 'Beginner course material for the Building Images domain of Docker Fundamentals: writing
     a Dockerfile with FROM, WORKDIR, COPY, RUN, ENV, EXPOSE and CMD, building and tagging images, logging
     in to a registry and pushing and pulling them, using the build cache and .dockerignore, and making
@@ -70,6 +71,10 @@ modules:
     - Write a Dockerfile with FROM, WORKDIR, COPY, ENV, EXPOSE and CMD
     - Build an image with a name and a tag
     - Run the image with a published port
+    tags:
+    - dockerfile
+    - docker-build
+    - images
     resources:
     - name: Dockerfile reference
       url: https://docs.docker.com/reference/dockerfile/
@@ -114,6 +119,11 @@ modules:
     - Log in to a registry that asks for a password
     - Tag an image for a registry and push it
     - Remove the local copy, pull the image back and run it
+    tags:
+    - registry
+    - docker-login
+    - push
+    - pull
     resources:
     - name: docker login
       url: https://docs.docker.com/reference/cli/docker/login/
@@ -160,6 +170,10 @@ modules:
     - Keep secrets and local files out of the build context with .dockerignore
     - Order Dockerfile instructions so a slow step stays cached
     - Check the files inside a built image
+    tags:
+    - dockerfile
+    - build-cache
+    - dockerignore
     resources:
     - name: Docker build cache
       url: https://docs.docker.com/build/cache/
@@ -201,6 +215,10 @@ modules:
     - Write a multi-stage Dockerfile with a named build stage
     - Copy only the build result into a small final stage
     - Compare image sizes and check what the final image holds
+    tags:
+    - dockerfile
+    - multi-stage
+    - image-size
     resources:
     - name: Multi-stage builds
       url: https://docs.docker.com/build/building/multi-stage/
